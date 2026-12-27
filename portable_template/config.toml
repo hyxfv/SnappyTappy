@@ -1,0 +1,7 @@
+# SnappyTappy configuration
+# enabled: true | false
+enabled = true
+# mode: "last_input" | "neutral"
+mode = "last_input"
+# layout: "wasd" | "arrow_keys"
+layout = "wasd"

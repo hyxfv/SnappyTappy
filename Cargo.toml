@@ -1,0 +1,36 @@
+[package]
+name = "snappytappy"
+version = "0.1.0"
+edition = "2021"
+description = "Lightweight Windows tray SOCD (Snap Tap) utility written in Rust"
+
+[features]
+default = []
+portable = []
+
+[dependencies]
+anyhow = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+toml = "0.8"
+directories = "5.0"
+ico = "0.3"
+tray-icon = "0.19"
+winit = { version = "0.30", features = ["rwh_05"] }
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_System_Registry",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+] }
+
+[build-dependencies]
+winres = "0.1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
